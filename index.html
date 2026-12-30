@@ -46,7 +46,6 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -63,6 +62,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
@@ -81,7 +81,6 @@
       place-items: center;
       font-size: 12px;
       font-weight: 900;
-      letter-spacing: .5px;
     }
     .nav-actions {
       display: flex;
@@ -104,36 +103,24 @@
       transition: .15s;
     }
     .btn:hover { border-color: var(--primary); }
-    .btn.primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .btn.yellow {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.yellow { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 800; }
+    .btn.green { background: var(--green); color: #fff; border-color: var(--green); font-weight: 700; }
+    .btn.danger { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+    .btn.active-tab { background: var(--text); color: var(--card); border-color: var(--text); }
+    .wallet-pill {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(22, 163, 74, .3);
+      padding: 8px 13px;
+      border-radius: 999px;
       font-weight: 800;
-    }
-    .btn.danger {
-      background: #fee2e2;
-      color: var(--danger);
-      border-color: #fecaca;
-    }
-    .btn.active-tab {
-      background: var(--text);
-      color: var(--card);
-      border-color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
     }
 
-    /* Container */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
 
-    /* Hero card giống mẫu */
     .hero {
       background: var(--card);
       border: 1px solid var(--line);
@@ -142,447 +129,98 @@
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
-    .hero-top {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-    }
+    .hero-top { display: flex; gap: 14px; align-items: center; }
     .hero-thumb {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
+      width: 72px; height: 72px; border-radius: 16px;
       background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 20px;
-      flex-shrink: 0;
+      color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 20px; flex-shrink: 0;
     }
-    .hero-kicker {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: .4px;
-      text-transform: uppercase;
-    }
-    .hero h1 {
-      margin: 4px 0 0;
-      font-size: 22px;
-      line-height: 1.25;
-    }
+    .hero-kicker { font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+    .hero h1 { margin: 4px 0 0; font-size: 22px; line-height: 1.25; }
     .status-bar {
-      margin-top: 14px;
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
+      margin-top: 14px; background: var(--card-2); border: 1px solid var(--line);
+      border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px;
     }
-    .pill-online {
-      background: var(--green-soft);
-      color: var(--green);
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-    }
-    .steps {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .steps span b {
-      display: inline-grid;
-      place-items: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 11px;
-      margin-right: 4px;
-    }
-    .hero-btns {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .pill-online { background: var(--green-soft); color: var(--green); font-weight: 800; padding: 3px 9px; border-radius: 999px; font-size: 12px; }
+    .steps { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+    .steps span b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 11px; margin-right: 4px; }
+    .hero-btns { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
 
     .notice {
-      background: var(--green-soft);
-      border: 1px solid rgba(22, 163, 74, .25);
-      color: var(--text);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      font-size: 14px;
-      line-height: 1.5;
+      background: var(--green-soft); border: 1px solid rgba(22, 163, 74, .25);
+      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; font-size: 14px; line-height: 1.5;
     }
 
-    /* Search & Filter */
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .search-box {
-      flex: 1;
-      min-width: 220px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 14px;
-      color: var(--text);
-      font-size: 14px;
-    }
-    .select-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 14px;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-    }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .search-box { flex: 1; min-width: 220px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; color: var(--text); font-size: 14px; }
+    .select-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; color: var(--text); font-size: 14px; font-weight: 600; }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .count-badge {
-      background: var(--green-soft);
-      color: var(--green);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .section-head h2 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    .count-badge { background: var(--green-soft); color: var(--green); padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 800; }
 
-    /* Grid sản phẩm */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (min-width: 720px) {
-      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
     .prod-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--shadow);
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
     }
-    .prod-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 800;
-    }
-    .cat-tag {
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 3px 8px;
-      border-radius: 8px;
-      text-transform: uppercase;
-    }
+    .prod-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; }
+    .cat-tag { background: var(--primary-soft); color: var(--primary); padding: 3px 8px; border-radius: 8px; text-transform: uppercase; }
     .stock-tag { color: var(--muted); }
-    .prod-img {
-      height: 116px;
-      border-radius: 12px;
-      background: var(--card-2);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      font-size: 36px;
-    }
-    .prod-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .prod-title {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.35;
-      min-height: 38px;
-    }
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .prod-img { height: 116px; border-radius: 12px; background: var(--card-2); display: grid; place-items: center; overflow: hidden; font-size: 36px; }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; }
+    .prod-title { font-size: 14px; font-weight: 700; line-height: 1.35; min-height: 38px; }
+    .price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
     .price-now { color: var(--primary); font-weight: 800; font-size: 16px; }
     .price-old { color: var(--muted); text-decoration: line-through; font-size: 12px; }
-    .disc-tag {
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-    .add-btn {
-      margin-top: auto;
-      width: 100%;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--card-2);
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .add-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .disc-tag { background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px; }
+    .add-btn { margin-top: auto; width: 100%; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-weight: 700; cursor: pointer; }
+    .add-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Floating Cart */
     .cart-fab {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 50;
-      background: #0f172a;
-      color: #fff;
-      border: 2px solid var(--accent);
-      border-radius: 999px;
-      padding: 12px 18px;
-      font-weight: 800;
-      font-size: 14px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      position: fixed; right: 18px; bottom: 18px; z-index: 50;
+      background: #0f172a; color: #fff; border: 2px solid var(--accent);
+      border-radius: 999px; padding: 12px 18px; font-weight: 800; font-size: 14px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .25); cursor: pointer; display: flex; align-items: center; gap: 8px;
     }
-    .cart-badge {
-      background: var(--accent);
-      color: var(--accent-text);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-    }
+    .cart-badge { background: var(--accent); color: var(--accent-text); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
 
-    /* Drawer / Modal */
     .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, .62);
-      z-index: 80;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, .62); z-index: 80;
+      display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .backdrop.show { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: var(--shadow);
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-head h3 { margin: 0; font-size: 18px; }
-    .close-x {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card-2);
-      color: var(--text);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .qty-ctrl {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 12px 0;
-    }
-    .qty-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .qty-input {
-      width: 90px;
-      text-align: center;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .quick-qty {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .quick-qty button.active {
-      background: #0f172a;
-      color: #fff;
-      border-color: #0f172a;
-    }
-    .summary-box {
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      margin: 12px 0;
-    }
+    .close-x { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-weight: 800; cursor: pointer; }
+    .qty-ctrl { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; }
+    .qty-btn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 18px; font-weight: 800; cursor: pointer; }
+    .qty-input { width: 90px; text-align: center; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 18px; font-weight: 800; }
+    .quick-qty { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .quick-qty button.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .summary-box { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin: 12px 0; }
     .summary-box .big { color: var(--primary); font-size: 19px; font-weight: 900; }
-
-    .cart-item {
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .cart-item { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .field { margin-bottom: 10px; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 14px;
-    }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 14px; }
     .promo-row { display: flex; gap: 8px; }
-    .warn-box {
-      background: #fef9c3;
-      color: #713f12;
-      border: 1px solid #fde047;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-      margin: 10px 0;
-    }
-    .qr-box {
-      text-align: center;
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 12px;
-    }
-    .qr-box img {
-      width: 240px;
-      max-width: 100%;
-      border-radius: 12px;
-      background: #fff;
-      padding: 8px;
-    }
+    .warn-box { background: #fef9c3; color: #713f12; border: 1px solid #fde047; border-radius: 12px; padding: 12px; font-size: 13px; line-height: 1.5; margin: 10px 0; }
+    .qr-box { text-align: center; background: var(--card-2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 12px; }
+    .qr-box img { width: 240px; max-width: 100%; border-radius: 12px; background: #fff; padding: 8px; }
 
-    /* Admin Panel */
-    .admin-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
+    .admin-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    th, td {
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-      vertical-align: middle;
-    }
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 84px;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 120;
-      display: none;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    .toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; display: none; }
     .toast.show { display: block; }
   </style>
 </head>
@@ -597,14 +235,15 @@
         </div>
       </div>
       <div class="nav-actions">
+        <button class="wallet-pill" id="headerWalletBtn" onclick="openWalletModal()">Ví: 0đ</button>
+        <button class="btn primary" onclick="openWalletModal()">Nạp tiền</button>
         <button class="btn active-tab" id="tabShopBtn" onclick="switchView('shop')">Cửa hàng</button>
-        <button class="btn" id="tabAdminBtn" onclick="switchView('admin')">Quản lý sản phẩm</button>
+        <button class="btn" id="tabAdminBtn" onclick="switchView('admin')">Quản lý</button>
         <button class="btn" onclick="toggleTheme()">Sáng / Tối</button>
       </div>
     </div>
   </header>
 
-  <!-- VIEW 1: CỬA HÀNG -->
   <main class="container" id="shopView">
     <section class="hero">
       <div class="hero-top">
@@ -616,28 +255,25 @@
       </div>
       <div class="status-bar">
         <span class="pill-online">ONLINE</span>
-        <b id="botUsername">@Juiceapl_Bot</b>
+        <b>@Juiceapl_Bot</b>
         <span>• 6/24</span>
         <span>• Roblox VNG &amp; Quốc tế</span>
         <span>• Lv.25+</span>
       </div>
       <div class="steps">
-        <span><b>1</b> Chọn món</span>
-        <span>&gt;</span>
-        <span><b>2</b> Tạo mã VietQR</span>
-        <span>&gt;</span>
+        <span><b>1</b> Chọn món</span><span>&gt;</span>
+        <span><b>2</b> Nạp Ví / VietQR</span><span>&gt;</span>
         <span><b>3</b> Join Bot nhận đồ</span>
       </div>
       <div class="hero-btns">
+        <button class="btn green" onclick="openWalletModal()">+ Nạp tiền vào ví</button>
         <button class="btn" onclick="openInfoModal('buy')">Hướng dẫn mua hàng</button>
         <button class="btn" onclick="openInfoModal('receive')">Hướng dẫn nhận hàng</button>
         <a class="btn primary" href="https://zalo.me/0394352274" target="_blank" rel="noopener">Zalo 0394352274</a>
       </div>
     </section>
 
-    <div class="notice" id="shopNotice">
-      <b>Thông báo từ Juiceapl:</b> Mọi đơn hàng có vấn đề vui lòng nhắn Zalo <b>0394352274</b>. Thanh toán chuyển khoản MB Bank tự động sinh mã VietQR theo từng đơn.
-    </div>
+    <div class="notice" id="shopNotice"></div>
 
     <div class="toolbar">
       <input class="search-box" id="searchInput" placeholder="Tìm nhanh vật phẩm, combo, voucher..." oninput="renderProducts()" />
@@ -657,7 +293,6 @@
     <div class="grid" id="productGrid"></div>
   </main>
 
-  <!-- VIEW 2: QUẢN LÝ TÁCH RIÊNG -->
   <main class="container" id="adminView" style="display:none;">
     <section class="admin-card">
       <div class="section-head">
@@ -671,106 +306,95 @@
       <form id="productForm" onsubmit="saveProduct(event)">
         <input type="hidden" id="editId" />
         <div class="form-grid">
-          <div class="field">
-            <label>Tên vật phẩm *</label>
-            <input id="pName" required placeholder="VD: Combo x3 Speed + Skip Summon" />
-          </div>
+          <div class="field"><label>Tên vật phẩm *</label><input id="pName" required placeholder="VD: Combo x3 Speed + Skip Summon" /></div>
           <div class="field">
             <label>Danh mục</label>
-            <select id="pCategory">
-              <option value="COMBO">COMBO</option>
-              <option value="VOUCHER">VOUCHER</option>
-              <option value="PET">PET</option>
-            </select>
+            <select id="pCategory"><option value="COMBO">COMBO</option><option value="VOUCHER">VOUCHER</option><option value="PET">PET</option></select>
           </div>
-          <div class="field">
-            <label>Giá bán (VNĐ) *</label>
-            <input type="number" id="pPrice" min="1000" step="500" required placeholder="35000" />
-          </div>
-          <div class="field">
-            <label>Giá gốc (VNĐ)</label>
-            <input type="number" id="pOldPrice" min="0" step="500" placeholder="38000" />
-          </div>
-          <div class="field">
-            <label>Tồn kho (tối đa hiển thị 20/đơn)</label>
-            <input type="number" id="pStock" min="0" max="9999" required value="12" />
-          </div>
-          <div class="field">
-            <label>Link ảnh (hoặc để trống dùng icon)</label>
-            <input id="pImage" placeholder="https://..." />
-          </div>
+          <div class="field"><label>Giá bán (VNĐ) *</label><input type="number" id="pPrice" min="1000" step="500" required /></div>
+          <div class="field"><label>Giá gốc (VNĐ)</label><input type="number" id="pOldPrice" min="0" step="500" /></div>
+          <div class="field"><label>Tồn kho</label><input type="number" id="pStock" min="0" max="9999" required value="12" /></div>
+          <div class="field"><label>Link ảnh</label><input id="pImage" placeholder="https://..." /></div>
         </div>
-        <div class="field">
-          <label>Mô tả gói giao (mỗi dòng 1 món)</label>
-          <textarea id="pDesc" rows="2" placeholder="1x 3X Speed Voucher&#10;1x Skip Summon Animation Voucher"></textarea>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn yellow" type="submit" id="saveProdBtn">+ Thêm sản phẩm mở bán</button>
-          <button class="btn" type="button" onclick="clearProductForm()">Làm mới</button>
-        </div>
+        <div class="field"><label>Mô tả gói giao</label><textarea id="pDesc" rows="2"></textarea></div>
+        <button class="btn yellow" type="submit" id="saveProdBtn">+ Thêm sản phẩm mở bán</button>
+        <button class="btn" type="button" onclick="clearProductForm()">Làm mới</button>
       </form>
     </section>
 
     <section class="admin-card">
-      <h3 style="margin-top:0;">Danh sách sản phẩm đang trưng bày</h3>
+      <h3 style="margin-top:0;">Danh sách sản phẩm</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Tên</th>
-              <th>Danh mục</th>
-              <th>Giá</th>
-              <th>Kho</th>
-              <th>Thao tác</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Tên</th><th>Danh mục</th><th>Giá</th><th>Kho</th><th>Thao tác</th></tr></thead>
           <tbody id="adminProductRows"></tbody>
         </table>
       </div>
     </section>
 
     <section class="admin-card">
-      <h3 style="margin-top:0;">Quản lý mã khuyến mại &amp; VietQR</h3>
+      <h3 style="margin-top:0;">Mã khuyến mại &amp; VietQR</h3>
       <div class="form-grid">
-        <div class="field">
-          <label>Mã giảm giá mới (VD: JUICE15)</label>
-          <input id="promoCodeInput" placeholder="JUICE15" />
-        </div>
-        <div class="field">
-          <label>Mức giảm (VNĐ)</label>
-          <input type="number" id="promoAmountInput" min="1000" step="1000" placeholder="5000" />
-        </div>
+        <div class="field"><label>Mã giảm giá mới</label><input id="promoCodeInput" placeholder="JUICE15" /></div>
+        <div class="field"><label>Mức giảm (VNĐ)</label><input type="number" id="promoAmountInput" min="1000" step="1000" /></div>
       </div>
       <button class="btn primary" onclick="addPromo()">Thêm mã khuyến mại</button>
       <div id="promoList" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"></div>
 
       <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
       <div class="form-grid">
-        <div class="field">
-          <label>Ngân hàng VietQR</label>
-          <input id="cfgBank" value="MB" />
-        </div>
-        <div class="field">
-          <label>Số tài khoản nhận tiền</label>
-          <input id="cfgAccount" value="0394352274" />
-        </div>
-        <div class="field">
-          <label>Tên chủ tài khoản (hiển thị QR)</label>
-          <input id="cfgHolder" value="JUICEAPL" />
-        </div>
-        <div class="field">
-          <label>Thông báo shop</label>
-          <input id="cfgNotice" />
-        </div>
+        <div class="field"><label>Ngân hàng VietQR</label><input id="cfgBank" value="MB" /></div>
+        <div class="field"><label>Số tài khoản</label><input id="cfgAccount" value="0394352274" /></div>
+        <div class="field"><label>Tên chủ TK</label><input id="cfgHolder" value="JUICEAPL" /></div>
+        <div class="field"><label>Thông báo shop</label><input id="cfgNotice" /></div>
       </div>
       <button class="btn yellow" onclick="saveConfig()">Lưu cấu hình shop</button>
     </section>
   </main>
 
-  <!-- Nút Giỏ hàng nổi -->
   <button class="cart-fab" onclick="openCartModal()">
     Giỏ hàng <span class="cart-badge" id="cartBadge">0</span>
   </button>
+
+  <!-- Modal Nạp tiền vào Ví -->
+  <div class="backdrop" id="walletBackdrop" onclick="closeBackdrop(event, 'walletBackdrop')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Ví Juiceapl &amp; Nạp tiền</h3>
+        <button class="close-x" onclick="closeModal('walletBackdrop')">✕</button>
+      </div>
+
+      <div class="summary-box">
+        <span>Số dư ví hiện tại:</span>
+        <span class="big" style="color:var(--green);" id="walletBalanceText">0đ</span>
+      </div>
+
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Chọn nhanh mệnh giá:</div>
+      <div class="quick-qty" id="walletQuickBtns">
+        <button class="btn" onclick="selectWalletAmount(100000, this)">100.000đ</button>
+        <button class="btn" onclick="selectWalletAmount(200000, this)">200.000đ</button>
+        <button class="btn" onclick="selectWalletAmount(300000, this)">300.000đ</button>
+      </div>
+
+      <div class="field">
+        <label>Số tiền muốn nạp (Tối thiểu 10.000đ — Tối đa 500.000đ)</label>
+        <input type="number" id="walletAmountInput" min="10000" max="500000" step="1000" value="100000" />
+      </div>
+
+      <button class="btn green" style="width:100%;justify-content:center;padding:12px;" onclick="generateWalletVietQR()">
+        Nạp tiền — Hiện mã VietQR
+      </button>
+
+      <div class="qr-box" id="walletQrBox" style="display:none;">
+        <div style="font-weight:800;font-size:15px;margin-bottom:6px;">Quét mã VietQR nạp ví MB Bank</div>
+        <img id="walletQrImg" alt="VietQR nạp ví" />
+        <div id="walletQrInfo" style="font-size:13px;line-height:1.6;margin-top:8px;"></div>
+        <button class="btn yellow" style="margin-top:10px;width:100%;justify-content:center;" onclick="confirmWalletTopup()">
+          Tôi đã chuyển khoản — Cộng tiền vào ví
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Chọn số lượng -->
   <div class="backdrop" id="productBackdrop" onclick="closeBackdrop(event, 'productBackdrop')">
@@ -788,26 +412,23 @@
         <input class="qty-input" id="pmQty" type="number" min="1" max="20" value="1" oninput="syncModalQty()" />
         <button class="qty-btn" onclick="stepModalQty(1)">+</button>
       </div>
-
       <div class="quick-qty" id="pmQuickBtns"></div>
-
-      <div class="summary-box">
-        <span>Thành tiền:</span>
-        <span class="big" id="pmTotal">0đ</span>
-      </div>
-
-      <button class="btn yellow" style="width:100%;justify-content:center;padding:12px;" onclick="addModalToCart()">
-        Thêm vào giỏ hàng
-      </button>
+      <div class="summary-box"><span>Thành tiền:</span><span class="big" id="pmTotal">0đ</span></div>
+      <button class="btn yellow" style="width:100%;justify-content:center;padding:12px;" onclick="addModalToCart()">Thêm vào giỏ hàng</button>
     </div>
   </div>
 
-  <!-- Modal Giỏ hàng & VietQR -->
+  <!-- Modal Giỏ hàng & Thanh toán -->
   <div class="backdrop" id="cartBackdrop" onclick="closeBackdrop(event, 'cartBackdrop')">
     <div class="modal">
       <div class="modal-head">
         <h3>Giỏ hàng &amp; Thanh toán</h3>
         <button class="close-x" onclick="closeModal('cartBackdrop')">✕</button>
+      </div>
+
+      <div class="summary-box" style="margin-top:0;">
+        <span>Số dư ví của bạn:</span>
+        <span style="color:var(--green);font-weight:800;" id="cartWalletBalance">0đ</span>
       </div>
 
       <div id="cartItems"></div>
@@ -821,10 +442,7 @@
         <div id="promoMsg" style="font-size:12px;margin-top:4px;color:var(--green);font-weight:700;"></div>
       </div>
 
-      <div class="summary-box">
-        <span>Tổng thanh toán:</span>
-        <span class="big" id="cartTotal">0đ</span>
-      </div>
+      <div class="summary-box"><span>Tổng thanh toán:</span><span class="big" id="cartTotal">0đ</span></div>
 
       <div class="field">
         <label>Tài khoản Roblox nhận đồ (@username) *</label>
@@ -836,13 +454,10 @@
         <span>Tôi xác nhận tài khoản Roblox nhận đồ là đúng (VNG hoặc Quốc tế, Lv.25+) và đã dọn trống túi đồ.</span>
       </label>
 
-      <div class="warn-box">
-        <b>Lưu ý nhận đồ:</b> Dọn túi đồ trước khi nhận để bot giao đủ vật phẩm.
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn green" style="flex:1;justify-content:center;padding:12px;" onclick="payWithWallet()">Thanh toán bằng Ví</button>
+        <button class="btn yellow" style="flex:1;justify-content:center;padding:12px;" onclick="generateOrderVietQR()">Tạo mã VietQR</button>
       </div>
-
-      <button class="btn yellow" style="width:100%;justify-content:center;padding:13px;" onclick="generateOrderVietQR()">
-        Tạo mã VietQR thanh toán đơn hàng
-      </button>
 
       <div class="qr-box" id="vietqrResult" style="display:none;">
         <div style="font-weight:800;font-size:15px;margin-bottom:6px;">Quét mã VietQR để thanh toán</div>
@@ -855,10 +470,7 @@
   <!-- Modal Hướng dẫn -->
   <div class="backdrop" id="infoBackdrop" onclick="closeBackdrop(event, 'infoBackdrop')">
     <div class="modal">
-      <div class="modal-head">
-        <h3 id="infoTitle">Hướng dẫn</h3>
-        <button class="close-x" onclick="closeModal('infoBackdrop')">✕</button>
-      </div>
+      <div class="modal-head"><h3 id="infoTitle">Hướng dẫn</h3><button class="close-x" onclick="closeModal('infoBackdrop')">✕</button></div>
       <div id="infoBody" style="font-size:14px;line-height:1.6;"></div>
     </div>
   </div>
@@ -867,6 +479,9 @@
 
   <script>
     const MAX_PER_ORDER = 20;
+    const MIN_TOPUP = 10000;
+    const MAX_TOPUP = 500000;
+
     const DEFAULT_PRODUCTS = [
       { id: 1, name: 'Combo x3 Speed + Skip Summon', cat: 'COMBO', price: 35000, oldPrice: 38000, stock: 12, img: '', desc: '1x 3X Speed Voucher\n1x Skip Summon Animation Voucher' },
       { id: 2, name: 'Combo 6 Number One Hero', cat: 'COMBO', price: 10000, oldPrice: 12000, stock: 14, img: '', desc: '6x Number One Hero Pack' },
@@ -880,37 +495,90 @@
       bank: 'MB',
       account: '0394352274',
       holder: 'JUICEAPL',
-      notice: 'Mọi đơn hàng có vấn đề vui lòng nhắn Zalo 0394352274. Thanh toán chuyển khoản MB Bank tự động sinh mã VietQR theo từng đơn.'
+      notice: 'Mọi đơn hàng có vấn đề vui lòng nhắn Zalo 0394352274. Hỗ trợ nạp Ví bằng VietQR MB Bank (10.000đ - 500.000đ).'
     };
 
     let state = loadState();
     let activeProductId = null;
     let appliedPromo = null;
+    let pendingTopupAmount = 0;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem('juiceapl_store_v1');
+        const raw = localStorage.getItem('juiceapl_store_v2');
         if (raw) return JSON.parse(raw);
       } catch (e) {}
       return {
         products: structuredClone(DEFAULT_PRODUCTS),
         promos: { ...DEFAULT_PROMOS },
         cfg: { ...DEFAULT_CFG },
+        walletBalance: 0,
         cart: []
       };
     }
-    function saveState() {
-      localStorage.setItem('juiceapl_store_v1', JSON.stringify(state));
-    }
-    function formatVND(n) {
-      return Number(n || 0).toLocaleString('vi-VN') + 'đ';
-    }
+    function saveState() { localStorage.setItem('juiceapl_store_v2', JSON.stringify(state)); }
+    function formatVND(n) { return Number(n || 0).toLocaleString('vi-VN') + 'đ'; }
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.remove('show'), 2200);
+      window._t = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function updateWalletUI() {
+      const bal = formatVND(state.walletBalance || 0);
+      document.getElementById('headerWalletBtn').textContent = 'Ví: ' + bal;
+      document.getElementById('walletBalanceText').textContent = bal;
+      document.getElementById('cartWalletBalance').textContent = bal;
+    }
+
+    function openWalletModal() {
+      pendingTopupAmount = 0;
+      document.getElementById('walletQrBox').style.display = 'none';
+      updateWalletUI();
+      document.getElementById('walletBackdrop').classList.add('show');
+    }
+
+    function selectWalletAmount(amt, btnEl) {
+      document.getElementById('walletAmountInput').value = amt;
+      document.querySelectorAll('#walletQuickBtns button').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function generateWalletVietQR() {
+      const amt = Number(document.getElementById('walletAmountInput').value) || 0;
+      if (amt < MIN_TOPUP) return showToast('Nạp tối thiểu 10.000đ');
+      if (amt > MAX_TOPUP) return showToast('Nạp tối đa 500.000đ');
+
+      pendingTopupAmount = amt;
+      const code = 'NAPVI' + Date.now().toString().slice(-6);
+      const bank = (state.cfg.bank || 'MB').trim();
+      const account = (state.cfg.account || '0394352274').trim();
+      const holder = (state.cfg.holder || 'JUICEAPL').trim();
+      const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(account)}-compact2.png?amount=${encodeURIComponent(amt)}&addInfo=${encodeURIComponent(code)}&accountName=${encodeURIComponent(holder)}`;
+
+      document.getElementById('walletQrImg').src = qrUrl;
+      document.getElementById('walletQrInfo').innerHTML = `
+        Mã nạp: <b>${code}</b><br>
+        Ngân hàng: <b>${escapeHtml(bank)}</b> — STK: <b>${escapeHtml(account)}</b><br>
+        Số tiền nạp: <b style="color:var(--green);">${formatVND(amt)}</b><br>
+        Nội dung CK: <b>${code}</b>
+      `;
+      document.getElementById('walletQrBox').style.display = 'block';
+      showToast('Đã tạo mã VietQR nạp ví ' + formatVND(amt));
+    }
+
+    function confirmWalletTopup() {
+      if (!pendingTopupAmount || pendingTopupAmount < MIN_TOPUP || pendingTopupAmount > MAX_TOPUP) {
+        return showToast('Vui lòng tạo mã VietQR hợp lệ trước');
+      }
+      state.walletBalance = (state.walletBalance || 0) + pendingTopupAmount;
+      pendingTopupAmount = 0;
+      saveState();
+      updateWalletUI();
+      document.getElementById('walletQrBox').style.display = 'none';
+      showToast('Đã cộng tiền vào ví thành công');
     }
 
     function switchView(view) {
@@ -921,35 +589,22 @@
       document.getElementById('tabAdminBtn').classList.toggle('active-tab', !isShop);
       if (!isShop) renderAdmin();
     }
-    function toggleTheme() {
-      document.body.classList.toggle('dark');
-    }
+    function toggleTheme() { document.body.classList.toggle('dark'); }
 
     function renderProducts() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const cat = document.getElementById('categoryFilter').value;
-      const list = state.products.filter(p => {
-        const okCat = cat === 'ALL' || p.cat === cat;
-        const okQ = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
-        return okCat && okQ;
-      });
+      const list = state.products.filter(p => (cat === 'ALL' || p.cat === cat) && (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
 
       document.getElementById('productCount').textContent = list.length;
-      document.getElementById('shopNotice').innerHTML =
-        `<b>Thông báo từ Juiceapl:</b> ${escapeHtml(state.cfg.notice || '')}`;
+      document.getElementById('shopNotice').innerHTML = `<b>Thông báo từ Juiceapl:</b> ${escapeHtml(state.cfg.notice || '')}`;
 
-      const grid = document.getElementById('productGrid');
-      grid.innerHTML = list.map(p => {
+      document.getElementById('productGrid').innerHTML = list.map(p => {
         const diff = p.oldPrice > p.price ? p.oldPrice - p.price : 0;
-        const media = p.img
-          ? `<img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" />`
-          : '🎁';
+        const media = p.img ? `<img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" />` : '🎁';
         return `
           <div class="prod-card">
-            <div class="prod-top">
-              <span class="cat-tag">${escapeHtml(p.cat)}</span>
-              <span class="stock-tag">Còn ${p.stock}</span>
-            </div>
+            <div class="prod-top"><span class="cat-tag">${escapeHtml(p.cat)}</span><span class="stock-tag">Còn ${p.stock}</span></div>
             <div class="prod-img">${media}</div>
             <div class="prod-title">${escapeHtml(p.name)}</div>
             <div class="price-row">
@@ -960,9 +615,10 @@
             <button class="add-btn" onclick="openProductModal(${p.id})">+ Thêm vào giỏ</button>
           </div>
         `;
-      }).join('') || '<div style="color:var(--muted);">Không tìm thấy vật phẩm phù hợp.</div>';
+      }).join('') || '<div style="color:var(--muted);">Không tìm thấy vật phẩm.</div>';
 
       updateCartBadge();
+      updateWalletUI();
     }
 
     function openProductModal(id) {
@@ -970,22 +626,16 @@
       if (!p) return;
       activeProductId = id;
       const maxAllowed = Math.min(MAX_PER_ORDER, Math.max(1, p.stock));
-
       document.getElementById('pmTitle').textContent = p.name;
       document.getElementById('pmPriceLine').textContent = `${formatVND(p.price)} • Kho còn ${p.stock}`;
-      document.getElementById('pmDesc').innerHTML =
-        '<b>GÓI BAO GỒM:</b><br>' +
-        escapeHtml(p.desc || 'Giao đủ vật phẩm theo đơn').replace(/\n/g, '<br>');
-
+      document.getElementById('pmDesc').innerHTML = '<b>GÓI BAO GỒM:</b><br>' + escapeHtml(p.desc || 'Giao đủ vật phẩm').replace(/\n/g, '<br>');
       const qtyInput = document.getElementById('pmQty');
       qtyInput.max = maxAllowed;
       qtyInput.value = 1;
-
       const quickVals = [1, 2, 3, 5, 10].filter(v => v <= maxAllowed);
       document.getElementById('pmQuickBtns').innerHTML =
         quickVals.map(v => `<button class="btn ${v === 1 ? 'active' : ''}" onclick="setModalQty(${v})">${v}</button>`).join('') +
         `<button class="btn" onclick="setModalQty(${maxAllowed})">Tối đa (${maxAllowed})</button>`;
-
       syncModalQty();
       document.getElementById('productBackdrop').classList.add('show');
     }
@@ -995,17 +645,10 @@
       const maxAllowed = Math.min(MAX_PER_ORDER, Math.max(1, p ? p.stock : MAX_PER_ORDER));
       const clamped = Math.min(maxAllowed, Math.max(1, Number(v) || 1));
       document.getElementById('pmQty').value = clamped;
-      document.querySelectorAll('#pmQuickBtns button').forEach(b => {
-        b.classList.toggle('active', Number(b.textContent) === clamped);
-      });
+      document.querySelectorAll('#pmQuickBtns button').forEach(b => b.classList.toggle('active', Number(b.textContent) === clamped));
       syncModalQty();
     }
-
-    function stepModalQty(delta) {
-      const cur = Number(document.getElementById('pmQty').value) || 1;
-      setModalQty(cur + delta);
-    }
-
+    function stepModalQty(delta) { setModalQty((Number(document.getElementById('pmQty').value) || 1) + delta); }
     function syncModalQty() {
       const p = state.products.find(x => x.id === activeProductId);
       if (!p) return;
@@ -1020,34 +663,19 @@
       const p = state.products.find(x => x.id === activeProductId);
       if (!p || p.stock <= 0) return showToast('Sản phẩm đã hết hàng');
       const qty = Math.min(MAX_PER_ORDER, Math.max(1, Number(document.getElementById('pmQty').value) || 1));
-
-      const totalInCart = getTotalCartQty();
-      if (totalInCart + qty > MAX_PER_ORDER) {
-        return showToast(`Tối đa ${MAX_PER_ORDER} sản phẩm cho mỗi đơn hàng`);
-      }
-
+      if (getTotalCartQty() + qty > MAX_PER_ORDER) return showToast(`Tối đa ${MAX_PER_ORDER} sản phẩm / đơn`);
       const existing = state.cart.find(item => item.id === p.id);
-      if (existing) {
-        existing.qty = Math.min(10, existing.qty + qty);
-      } else {
-        state.cart.push({ id: p.id, name: p.name, price: p.price, qty: Math.min(10, qty) });
-      }
-      saveState();
-      updateCartBadge();
-      closeModal('productBackdrop');
-      showToast('Đã thêm vào giỏ hàng');
+      if (existing) existing.qty = Math.min(10, existing.qty + qty);
+      else state.cart.push({ id: p.id, name: p.name, price: p.price, qty: Math.min(10, qty) });
+      saveState(); updateCartBadge(); closeModal('productBackdrop'); showToast('Đã thêm vào giỏ hàng');
     }
 
-    function getTotalCartQty() {
-      return state.cart.reduce((s, i) => s + i.qty, 0);
-    }
-
-    function updateCartBadge() {
-      document.getElementById('cartBadge').textContent = getTotalCartQty();
-    }
+    function getTotalCartQty() { return state.cart.reduce((s, i) => s + i.qty, 0); }
+    function updateCartBadge() { document.getElementById('cartBadge').textContent = getTotalCartQty(); }
 
     function openCartModal() {
       document.getElementById('vietqrResult').style.display = 'none';
+      updateWalletUI();
       renderCart();
       document.getElementById('cartBackdrop').classList.add('show');
     }
@@ -1059,59 +687,36 @@
         document.getElementById('cartTotal').textContent = '0đ';
         return;
       }
-
       box.innerHTML = state.cart.map((item, idx) => `
         <div class="cart-item">
-          <div>
-            <div style="font-weight:700;">${escapeHtml(item.name)}</div>
-            <div style="font-size:12px;color:var(--muted);">${formatVND(item.price)} / món</div>
-          </div>
+          <div><div style="font-weight:700;">${escapeHtml(item.name)}</div><div style="font-size:12px;color:var(--muted);">${formatVND(item.price)} / món</div></div>
           <div style="display:flex;align-items:center;gap:6px;">
-            <select aria-label="Số lượng" onchange="changeCartQty(${idx}, this.value)" style="padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;">
+            <select onchange="changeCartQty(${idx}, this.value)" style="padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;">
               ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}" ${item.qty === n ? 'selected' : ''}>${n}</option>`).join('')}
             </select>
             <button class="close-x" style="width:28px;height:28px;" onclick="removeCartItem(${idx})">✕</button>
           </div>
         </div>
       `).join('');
-
       recalcCartTotal();
     }
 
     function changeCartQty(idx, val) {
       const next = Math.min(10, Math.max(1, Number(val) || 1));
       const otherQty = state.cart.reduce((s, item, i) => i === idx ? s : s + item.qty, 0);
-      if (otherQty + next > MAX_PER_ORDER) {
-        showToast(`Tổng đơn hàng tối đa ${MAX_PER_ORDER} sản phẩm`);
-        renderCart();
-        return;
-      }
-      state.cart[idx].qty = next;
-      saveState();
-      updateCartBadge();
-      renderCart();
+      if (otherQty + next > MAX_PER_ORDER) { showToast(`Tối đa ${MAX_PER_ORDER} SP / đơn`); renderCart(); return; }
+      state.cart[idx].qty = next; saveState(); updateCartBadge(); renderCart();
     }
-
-    function removeCartItem(idx) {
-      state.cart.splice(idx, 1);
-      saveState();
-      updateCartBadge();
-      renderCart();
-    }
+    function removeCartItem(idx) { state.cart.splice(idx, 1); saveState(); updateCartBadge(); renderCart(); }
 
     function applyPromo() {
       const code = document.getElementById('promoInput').value.trim().toUpperCase();
       const msg = document.getElementById('promoMsg');
-      if (!code) {
-        appliedPromo = null;
-        msg.textContent = '';
-        recalcCartTotal();
-        return;
-      }
+      if (!code) { appliedPromo = null; msg.textContent = ''; recalcCartTotal(); return; }
       if (state.promos[code]) {
         appliedPromo = { code, amount: state.promos[code] };
         msg.style.color = 'var(--green)';
-        msg.textContent = `Đã áp dụng mã ${code} (-${formatVND(appliedPromo.amount)})`;
+        msg.textContent = `Đã áp dụng ${code} (-${formatVND(appliedPromo.amount)})`;
       } else {
         appliedPromo = null;
         msg.style.color = 'var(--danger)';
@@ -1128,58 +733,70 @@
       return total;
     }
 
-    function generateOrderVietQR() {
-      if (!state.cart.length) return showToast('Giỏ hàng đang trống');
-      const user = document.getElementById('robloxUser').value.trim();
-      if (!user) return showToast('Vui lòng nhập @username Roblox');
-      if (!document.getElementById('confirmCheck').checked) {
-        return showToast('Vui lòng tick xác nhận tài khoản nhận đồ');
-      }
+    function validateCheckout() {
+      if (!state.cart.length) { showToast('Giỏ hàng đang trống'); return false; }
+      if (!document.getElementById('robloxUser').value.trim()) { showToast('Nhập @username Roblox'); return false; }
+      if (!document.getElementById('confirmCheck').checked) { showToast('Vui lòng tick xác nhận tài khoản'); return false; }
+      return true;
+    }
 
+    function payWithWallet() {
+      if (!validateCheckout()) return;
+      const total = recalcCartTotal();
+      if ((state.walletBalance || 0) < total) {
+        showToast('Số dư ví không đủ, vui lòng nạp thêm');
+        return;
+      }
+      state.walletBalance -= total;
+      state.cart.forEach(item => {
+        const p = state.products.find(x => x.id === item.id);
+        if (p) p.stock = Math.max(0, p.stock - item.qty);
+      });
+      state.cart = [];
+      appliedPromo = null;
+      saveState();
+      updateCartBadge();
+      updateWalletUI();
+      renderProducts();
+      closeModal('cartBackdrop');
+      showToast('Thanh toán bằng Ví thành công');
+    }
+
+    function generateOrderVietQR() {
+      if (!validateCheckout()) return;
+      const user = document.getElementById('robloxUser').value.trim();
       const amount = recalcCartTotal();
       const orderCode = 'JA' + Date.now().toString().slice(-6);
       const bank = (state.cfg.bank || 'MB').trim();
       const account = (state.cfg.account || '0394352274').trim();
       const holder = (state.cfg.holder || 'JUICEAPL').trim();
       const addInfo = `${orderCode} ${user.replace(/[^a-zA-Z0-9_]/g, '')}`.trim();
-
       const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(account)}-compact2.png?amount=${encodeURIComponent(amount)}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent(holder)}`;
 
       document.getElementById('vietqrImg').src = qrUrl;
       document.getElementById('vietqrInfo').innerHTML = `
         Mã đơn: <b>${orderCode}</b><br>
         Ngân hàng: <b>${escapeHtml(bank)}</b> — STK: <b>${escapeHtml(account)}</b><br>
-        Chủ TK: <b>${escapeHtml(holder)}</b><br>
         Số tiền: <b style="color:var(--primary);">${formatVND(amount)}</b><br>
         Nội dung CK: <b>${escapeHtml(addInfo)}</b>
       `;
       document.getElementById('vietqrResult').style.display = 'block';
-      showToast('Đã tạo mã VietQR cho đơn ' + orderCode);
     }
 
-    /* Admin functions */
+    /* Admin */
     function renderAdmin() {
-      const tbody = document.getElementById('adminProductRows');
-      tbody.innerHTML = state.products.map(p => `
+      document.getElementById('adminProductRows').innerHTML = state.products.map(p => `
         <tr>
-          <td><b>${escapeHtml(p.name)}</b></td>
-          <td>${escapeHtml(p.cat)}</td>
-          <td>${formatVND(p.price)}</td>
-          <td>${p.stock}</td>
+          <td><b>${escapeHtml(p.name)}</b></td><td>${escapeHtml(p.cat)}</td><td>${formatVND(p.price)}</td><td>${p.stock}</td>
           <td style="white-space:nowrap;">
             <button class="btn" onclick="editProduct(${p.id})">Sửa</button>
             <button class="btn danger" onclick="deleteProduct(${p.id})">Xóa</button>
           </td>
         </tr>
       `).join('');
-
       document.getElementById('promoList').innerHTML = Object.entries(state.promos).map(([code, amt]) => `
-        <span class="btn" style="cursor:default;">
-          ${escapeHtml(code)} (-${formatVND(amt)})
-          <b style="color:var(--danger);cursor:pointer;" onclick="removePromo('${escapeHtml(code)}')">✕</b>
-        </span>
+        <span class="btn" style="cursor:default;">${escapeHtml(code)} (-${formatVND(amt)}) <b style="color:var(--danger);cursor:pointer;" onclick="removePromo('${escapeHtml(code)}')">✕</b></span>
       `).join('');
-
       document.getElementById('cfgBank').value = state.cfg.bank || 'MB';
       document.getElementById('cfgAccount').value = state.cfg.account || '0394352274';
       document.getElementById('cfgHolder').value = state.cfg.holder || 'JUICEAPL';
@@ -1199,17 +816,9 @@
         img: document.getElementById('pImage').value.trim(),
         desc: document.getElementById('pDesc').value.trim()
       };
-      if (idVal) {
-        const idx = state.products.findIndex(x => x.id === Number(idVal));
-        if (idx >= 0) state.products[idx] = item;
-      } else {
-        state.products.unshift(item);
-      }
-      saveState();
-      clearProductForm();
-      renderAdmin();
-      renderProducts();
-      showToast('Đã lưu sản phẩm');
+      if (idVal) { const idx = state.products.findIndex(x => x.id === Number(idVal)); if (idx >= 0) state.products[idx] = item; }
+      else state.products.unshift(item);
+      saveState(); clearProductForm(); renderAdmin(); renderProducts(); showToast('Đã lưu sản phẩm');
     }
 
     function editProduct(id) {
@@ -1224,41 +833,16 @@
       document.getElementById('pImage').value = p.img || '';
       document.getElementById('pDesc').value = p.desc || '';
       document.getElementById('saveProdBtn').textContent = 'Cập nhật sản phẩm';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    function deleteProduct(id) {
-      state.products = state.products.filter(x => x.id !== id);
-      saveState();
-      renderAdmin();
-      renderProducts();
-      showToast('Đã xóa sản phẩm');
-    }
-
-    function clearProductForm() {
-      document.getElementById('productForm').reset();
-      document.getElementById('editId').value = '';
-      document.getElementById('saveProdBtn').textContent = '+ Thêm sản phẩm mở bán';
-    }
-
+    function deleteProduct(id) { state.products = state.products.filter(x => x.id !== id); saveState(); renderAdmin(); renderProducts(); }
+    function clearProductForm() { document.getElementById('productForm').reset(); document.getElementById('editId').value = ''; document.getElementById('saveProdBtn').textContent = '+ Thêm sản phẩm mở bán'; }
     function addPromo() {
       const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
       const amt = Number(document.getElementById('promoAmountInput').value) || 0;
-      if (!code || amt <= 0) return showToast('Nhập mã và số tiền giảm hợp lệ');
-      state.promos[code] = amt;
-      saveState();
-      document.getElementById('promoCodeInput').value = '';
-      document.getElementById('promoAmountInput').value = '';
-      renderAdmin();
-      showToast('Đã thêm mã ' + code);
+      if (!code || amt <= 0) return showToast('Nhập mã & số tiền hợp lệ');
+      state.promos[code] = amt; saveState(); renderAdmin();
     }
-
-    function removePromo(code) {
-      delete state.promos[code];
-      saveState();
-      renderAdmin();
-    }
-
+    function removePromo(code) { delete state.promos[code]; saveState(); renderAdmin(); }
     function saveConfig() {
       state.cfg = {
         bank: document.getElementById('cfgBank').value.trim() || 'MB',
@@ -1266,55 +850,27 @@
         holder: document.getElementById('cfgHolder').value.trim() || 'JUICEAPL',
         notice: document.getElementById('cfgNotice').value.trim()
       };
-      saveState();
-      renderProducts();
-      showToast('Đã lưu cấu hình shop');
+      saveState(); renderProducts(); showToast('Đã lưu cấu hình');
     }
-
     function exportData() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'juiceapl-store.json';
-      a.click();
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'juiceapl-store.json'; a.click();
     }
-
     function resetDefaultData() {
-      state = {
-        products: structuredClone(DEFAULT_PRODUCTS),
-        promos: { ...DEFAULT_PROMOS },
-        cfg: { ...DEFAULT_CFG },
-        cart: []
-      };
-      appliedPromo = null;
-      saveState();
-      renderAdmin();
-      renderProducts();
-      showToast('Đã khôi phục dữ liệu mẫu');
+      state = { products: structuredClone(DEFAULT_PRODUCTS), promos: { ...DEFAULT_PROMOS }, cfg: { ...DEFAULT_CFG }, walletBalance: 0, cart: [] };
+      appliedPromo = null; saveState(); renderAdmin(); renderProducts(); showToast('Đã khôi phục mẫu');
     }
-
     function openInfoModal(type) {
-      const title = document.getElementById('infoTitle');
-      const body = document.getElementById('infoBody');
-      if (type === 'buy') {
-        title.textContent = 'Hướng dẫn mua hàng';
-        body.innerHTML = '1. Chọn vật phẩm, chọn số lượng (1–10 mỗi món, tối đa 20 SP/đơn).<br>2. Mở giỏ hàng, nhập mã giảm giá (nếu có) và @username Roblox.<br>3. Bấm tạo mã VietQR và chuyển khoản đúng số tiền + nội dung.';
-      } else {
-        title.textContent = 'Hướng dẫn nhận hàng';
-        body.innerHTML = 'Sau khi chuyển khoản thành công, kiểm tra túi đồ Roblox (dọn trống trước khi nhận) và nhắn Zalo <b>0394352274</b> kèm mã đơn nếu cần hỗ trợ.';
-      }
+      document.getElementById('infoTitle').textContent = type === 'buy' ? 'Hướng dẫn mua hàng' : 'Hướng dẫn nhận hàng';
+      document.getElementById('infoBody').innerHTML = type === 'buy'
+        ? '1. Nạp Ví (10.000đ – 500.000đ) qua VietQR hoặc chọn món vào giỏ.<br>2. Nhập @username Roblox.<br>3. Thanh toán bằng Ví hoặc VietQR đơn hàng.'
+        : 'Kiểm tra túi đồ Roblox (dọn trống trước khi nhận) và nhắn Zalo <b>0394352274</b> kèm mã đơn nếu cần hỗ trợ.';
       document.getElementById('infoBackdrop').classList.add('show');
     }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('show');
-    }
-    function closeBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+    function closeBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 
     renderProducts();
   </script>
