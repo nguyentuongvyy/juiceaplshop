@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ném Link — Làng Ngọng (Hanakoishi)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #eef6ff; color: #0f172a; padding: 24px; }
+    .wrap { max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #cfe4ff; border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px -10px rgba(22,78,135,0.18); }
+    h1 { font-size: 1.4rem; color: #164e87; margin-bottom: 6px; }
+    p.sub { color: #64748b; font-size: 0.92rem; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 20px; }
+    button { border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+    .btn-primary { background: #2b86d6; color: #fff; }
+    .btn-green { background: #10b981; color: #fff; }
+    .btn-gray { background: #e2e8f0; color: #0f172a; }
+    .preview { border: 1px solid #dbeafe; border-radius: 14px; overflow: hidden; background: #f8fbff; }
+    .cover { width: 100%; height: 190px; object-fit: cover; background: linear-gradient(135deg, #60a5fa, #f9a8d4); display: block; }
+    .preview-body { padding: 14px; }
+    .thumb-box { position: relative; display: block; border-radius: 12px; overflow: hidden; margin-top: 10px; }
+    .thumb-box img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .play-badge { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.28); color: #fff; font-size: 1rem; font-weight: 800; }
+    .note { margin-top: 12px; font-size: 0.84rem; color: #475569; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Ném link vào trang Làng Ngọng</h1>
+    <p class="sub">Dán link của anh vào ô bên dưới, kiểm tra ảnh/video xem trước rồi tải file <code>index.html</code> về đẩy lên GitHub Pages.</p>
+
+    <div class="grid">
+      <div class="field">
+        <label>Link video YouTube Hanakoishi</label>
+        <input id="ytInput" type="url" value="https://www.youtube.com/watch?v=hlB2CPMy7XM" placeholder="https://www.youtube.com/watch?v=..." />
+      </div>
+      <div class="field">
+        <label>Link ảnh bìa (trực tiếp .jpg/.png hoặc để cover.jpg)</label>
+        <input id="coverInput" type="text" value="cover.jpg" placeholder="cover.jpg hoặc https://..." />
+      </div>
+      <div class="field">
+        <label>Link Discord</label>
+        <input id="dcInput" type="url" value="https://discord.gg/bAvcrjMbp" />
+      </div>
+      <div class="field">
+        <label>Link Group Facebook</label>
+        <input id="fbInput" type="url" value="https://www.facebook.com/groups/" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="updatePreview()">Cập nhật xem trước</button>
+      <button class="btn-green" onclick="downloadIndexHtml()">Tải file index.html hoàn chỉnh</button>
+      <button class="btn-gray" onclick="copyCode()">Copy code index.html</button>
+    </div>
+
+    <div class="preview">
+      <img id="pvCover" class="cover" src="cover.jpg" alt="Ảnh bìa xem trước" onerror="this.style.opacity='0.2'" />
+      <div class="preview-body">
+        <strong>Xem trước video (dùng thumbnail để tránh Lỗi 153 khi mở file):</strong>
+        <a id="pvYtLink" class="thumb-box" href="https://www.youtube.com/watch?v=hlB2CPMy7XM" target="_blank" rel="noopener noreferrer">
+          <img id="pvYtImg" src="https://img.youtube.com/vi/hlB2CPMy7XM/hqdefault.jpg" alt="Thumbnail YouTube" />
+          <span class="play-badge">Mở video trên YouTube</span>
+        </a>
+        <div class="note">ID nhận được: <code id="pvId">hlB2CPMy7XM</code></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getYtId(url) {
+      const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : 'hlB2CPMy7XM';
+    }
+
+    function updatePreview() {
+      const ytUrl = document.getElementById('ytInput').value.trim();
+      const cover = document.getElementById('coverInput').value.trim() || 'cover.jpg';
+      const id = getYtId(ytUrl);
+
+      const pvCover = document.getElementById('pvCover');
+      pvCover.style.opacity = '1';
+      pvCover.src = cover;
+
+      document.getElementById('pvId').textContent = id;
+      document.getElementById('pvYtLink').href = `https://www.youtube.com/watch?v=${id}`;
+      document.getElementById('pvYtImg').src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+    }
+
+    function buildIndexHtml() {
+      const id = getYtId(document.getElementById('ytInput').value.trim());
+      const cover = (document.getElementById('coverInput').value.trim() || 'cover.jpg').replace(/"/g, '&quot;');
+      const dc = (document.getElementById('dcInput').value.trim() || 'https://discord.gg/bAvcrjMbp').replace(/"/g, '&quot;');
+      const fb = (document.getElementById('fbInput').value.trim() || 'https://www.facebook.com/groups/').replace(/"/g, '&quot;');
+
+      return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Làng Ngọng — Hanakoishi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #eef6ff; color: #0f172a; }
+    .hero { position: relative; height: 380px; overflow: hidden; display: flex; align-items: flex-end; background: #60a5fa; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-box { position: relative; z-index: 2; width: 100%; padding: 32px 20px; background: linear-gradient(to top, rgba(15,23,42,0.85), transparent); color: #fff; text-align: center; }
+    .btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn { padding: 10px 16px; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 700; }
+    .dc { background: #5865F2; } .fb { background: #1877F2; } .yt { background: #ef4444; }
+    .wrap { max-width: 920px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border: 1px solid #cfe4ff; border-radius: 16px; padding: 20px; }
+    .video-wrap { position: relative; padding-bottom: 56.25%; border-radius: 12px; overflow: hidden; background: #000; margin-top: 12px; }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img src="${cover}" alt="Ảnh bìa Làng Ngọng" />
+    <div class="hero-box">
+      <h1>Làng Ngọng — Cộng đồng Hanakoishi</h1>
+      <div class="btns">
+        <a class="btn dc" href="${dc}" target="_blank" rel="noopener noreferrer">Tham gia Discord</a>
+        <a class="btn fb" href="${fb}" target="_blank" rel="noopener noreferrer">Group Facebook</a>
+        <a class="btn yt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Xem trên YouTube</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="card">
+      <h2>Video mới nhất từ Hanakoishi</h2>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </section>
+  </main>
+</body>
+</html>`;
+    }
+
+    function downloadIndexHtml() {
+      const blob = new Blob([buildIndexHtml()], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function copyCode() {
+      await navigator.clipboard.writeText(buildIndexHtml());
+      alert('Đã copy code index.html!');
+    }
+  </script>
+</body>
+</html>
